@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMEN ARC — Smart Access Portal 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#f6f3ee;
+    --paper:#ffffff;
+    --sand:#efe9dd;
+    --ink:#14261f;
+    --muted:#6e7a75;
+    --line:#e3dccd;
+    --forest:#1c5d47;
+    --forest-dark:#0f3a2c;
+    --forest-soft:#e5f2ec;
+    --sun:#e3b23c;
+    --sun-soft:#fbf3df;
+    --red:#c94a52;
+    --green:#2c9a76;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    background:var(--bg);color:var(--ink);
+    min-height:100vh;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.005em;
+  }
+
+  .topbar{
+    background:var(--forest-dark);color:#f3ead6;
+    padding:10px 32px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:11px;letter-spacing:0.14em;
+    text-transform:uppercase;font-weight:600;
+  }
+  .topbar-left{display:flex;align-items:center;gap:10px;}
+  .topbar-pip{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--sun);
+    box-shadow:0 0 8px var(--sun);
+    animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .topbar-right{display:flex;gap:22px;align-items:center;}
+
+  .nav{
+    padding:18px 48px;
+    display:flex;justify-content:space-between;align-items:center;
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:100;
+    background:rgba(246,243,238,0.92);
+    backdrop-filter:saturate(180%) blur(18px);
+  }
+  .brand{display:flex;align-items:center;gap:14px;}
+  .brand-mark{
+    width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(135deg,var(--forest),#2c7a5f);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--sun);font-family:'Outfit',sans-serif;
+    font-size:20px;font-weight:800;
+    box-shadow:0 6px 20px rgba(28,93,71,0.3);
+  }
+  .brand-info .bn{
+    font-family:'Outfit',sans-serif;
+    font-size:22px;font-weight:800;letter-spacing:0.04em;line-height:1;
+  }
+  .brand-info .bs{
+    font-size:9px;color:var(--forest);
+    letter-spacing:0.28em;text-transform:uppercase;
+    margin-top:5px;font-weight:700;
+  }
+  .nav-links{display:flex;gap:36px;font-size:13px;color:var(--ink);font-weight:500;}
+  .nav-links a{color:inherit;text-decoration:none;transition:color .2s;}
+  .nav-links a:hover{color:var(--forest);}
+  .nav-cta{
+    padding:11px 24px;
+    background:var(--forest);color:#fff;
+    font-family:inherit;font-size:12px;font-weight:700;
+    letter-spacing:0.08em;text-transform:uppercase;
+    border-radius:999px;text-decoration:none;
+    transition:all .25s;
+  }
+  .nav-cta:hover{background:var(--forest-dark);}
+
+  /* HERO */
+  .hero{
+    max-width:1320px;margin:0 auto;
+    padding:80px 48px 100px;
+    display:grid;grid-template-columns:1.05fr 0.95fr;
+    gap:80px;align-items:center;
+    position:relative;
+  }
+  .hero-left,.hero-right{position:relative;z-index:1;}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 16px;
+    background:var(--sun-soft);color:#8a6a1a;
+    border-radius:999px;
+    font-size:10.5px;font-weight:700;
+    margin-bottom:26px;
+    letter-spacing:0.18em;text-transform:uppercase;
+    border:1px solid rgba(227,178,60,0.3);
+  }
+  .eyebrow::before{content:"◆";font-size:10px;}
+
+  h1{
+    font-family:'Outfit',sans-serif;
+    font-size:72px;font-weight:800;
+    line-height:1.02;letter-spacing:-0.03em;
+    margin-bottom:16px;
+  }
+  h1 em{
+    font-style:italic;font-weight:600;
+    color:var(--forest);
+  }
+  .subtitle{
+    font-size:16px;color:var(--muted);
+    margin-bottom:28px;font-weight:400;
+  }
+  .lead{
+    font-size:15px;line-height:1.8;
+    color:var(--muted);max-width:520px;
+    margin-bottom:38px;
+  }
+
+  .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 34px;
+    background:var(--forest);color:#fff;
+    font-family:inherit;font-size:12.5px;font-weight:700;
+    letter-spacing:0.1em;text-transform:uppercase;
+    border-radius:999px;text-decoration:none;
+    transition:all .25s;
+    box-shadow:0 12px 28px rgba(28,93,71,0.28);
+  }
+  .btn-primary:hover{
+    background:var(--forest-dark);
+    transform:translateY(-2px);
+    box-shadow:0 16px 36px rgba(28,93,71,0.4);
+  }
+  .btn-primary .arrow{transition:transform .25s;}
+  .btn-primary:hover .arrow{transform:translateX(4px);}
+
+  .btn-outline{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:16px 28px;
+    background:transparent;color:var(--ink);
+    border:1.5px solid var(--line);
+    border-radius:999px;text-decoration:none;
+    font-size:12.5px;font-weight:600;
+    letter-spacing:0.08em;text-transform:uppercase;
+    transition:all .2s;
+  }
+  .btn-outline:hover{border-color:var(--forest);color:var(--forest);}
+
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:26px;margin-top:56px;
+    padding-top:32px;border-top:1px solid var(--line);
+  }
+  .stat .num{
+    font-family:'Outfit',sans-serif;
+    font-size:38px;font-weight:800;
+    line-height:1;letter-spacing:-0.02em;
+  }
+  .stat .num em{color:var(--sun);font-style:normal;}
+  .stat .lbl{
+    font-size:10.5px;color:var(--muted);
+    margin-top:8px;font-weight:600;
+    letter-spacing:0.18em;text-transform:uppercase;
+  }
+
+  /* PREVIEW CARD — sand card, forest header */
+  .hero-right{display:flex;justify-content:center;align-items:center;min-height:560px;}
+  .preview-card{
+    width:100%;max-width:440px;
+    background:var(--paper);border-radius:24px;
+    padding:34px 32px 30px;
+    border:1px solid var(--line);
+    box-shadow:0 30px 80px rgba(20,38,31,0.09);
+    position:relative;overflow:hidden;
+  }
+  .preview-card::before{
+    content:"";position:absolute;
+    top:0;left:0;right:0;height:6px;
+    background:linear-gradient(90deg,var(--forest),var(--sun),var(--forest));
+  }
+  .pc-header{
+    display:flex;align-items:center;gap:14px;
+    padding-bottom:22px;margin-bottom:22px;
+    border-bottom:1px solid var(--line);
+  }
+  .pc-avatar{
+    width:52px;height:52px;border-radius:50%;
+    background:var(--forest-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Outfit',sans-serif;
+    font-size:22px;font-weight:800;color:var(--forest);
+  }
+  .pc-info .pc-name{
+    font-family:'Outfit',sans-serif;
+    font-size:19px;font-weight:700;letter-spacing:0.01em;
+  }
+  .pc-info .pc-sub{
+    font-size:10.5px;color:var(--muted);
+    margin-top:4px;font-weight:600;
+    letter-spacing:0.18em;text-transform:uppercase;
+  }
+  .pc-items{display:flex;flex-direction:column;gap:12px;}
+  .pc-item{display:flex;align-items:center;gap:12px;padding:6px 0;}
+  .pc-item .pc-icon{
+    width:30px;height:30px;border-radius:10px;
+    background:var(--sand);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;flex-shrink:0;
+  }
+  .pc-item .pc-label{
+    color:var(--muted);font-weight:500;flex:1;font-size:13px;
+  }
+  .pc-item .pc-check{
+    width:20px;height:20px;border-radius:50%;
+    background:var(--forest);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--sun);font-size:10px;font-weight:800;
+  }
+  .pc-foot{
+    margin-top:22px;padding-top:18px;
+    border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:10px;color:var(--muted);
+    letter-spacing:0.18em;text-transform:uppercase;font-weight:700;
+  }
+  .pc-foot .live-tag{display:flex;align-items:center;gap:6px;color:var(--forest);}
+  .pc-foot .live-tag::before{
+    content:"";width:6px;height:6px;border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 6px var(--green);
+    animation:pulse 1.6s infinite;
+  }
+
+  /* PILLARS */
+  .pillars{max-width:1320px;margin:0 auto;padding:70px 48px;}
+  .pillars-head{text-align:center;margin-bottom:48px;}
+  .pillars-head .kicker{
+    display:inline-block;font-size:10.5px;font-weight:700;
+    letter-spacing:0.3em;text-transform:uppercase;
+    color:var(--forest);margin-bottom:14px;
+  }
+  .pillars-head h2{
+    font-family:'Outfit',sans-serif;
+    font-size:46px;font-weight:800;
+    letter-spacing:-0.02em;line-height:1.1;
+  }
+  .pillars-head h2 em{font-style:italic;font-weight:600;color:var(--forest);}
+
+  .pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .pillar{
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:20px;padding:30px 28px;
+    transition:all .3s;
+  }
+  .pillar:hover{
+    transform:translateY(-4px);
+    box-shadow:0 20px 40px rgba(20,38,31,0.08);
+    border-color:rgba(28,93,71,0.25);
+  }
+  .pillar-icon{
+    width:46px;height:46px;border-radius:14px;
+    background:var(--forest-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;margin-bottom:16px;
+  }
+  .pillar-title{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px;}
+  .pillar-desc{font-size:13px;line-height:1.7;color:var(--muted);}
+
+  /* HOW */
+  .how{background:var(--sand);padding:90px 48px;}
+  .how-inner{max-width:1320px;margin:0 auto;}
+  .how-head{text-align:center;margin-bottom:56px;}
+  .how-head .kicker{
+    display:inline-block;font-size:10.5px;font-weight:700;
+    letter-spacing:0.3em;text-transform:uppercase;
+    color:var(--forest);margin-bottom:14px;
+  }
+  .how-head h2{
+    font-family:'Outfit',sans-serif;
+    font-size:44px;font-weight:800;
+    letter-spacing:-0.02em;line-height:1.1;
+  }
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .step{
+    background:var(--paper);border-radius:18px;
+    padding:30px 24px;border:1px solid var(--line);
+    transition:all .25s;
+  }
+  .step:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.06);}
+  .step-num{
+    font-family:'Outfit',sans-serif;
+    font-size:40px;font-weight:800;
+    color:var(--sun);line-height:1;
+    margin-bottom:14px;letter-spacing:-0.03em;
+  }
+  .step-title{font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;margin-bottom:8px;}
+  .step-desc{font-size:12.5px;line-height:1.7;color:var(--muted);}
+
+  /* CTA */
+  .final-cta{padding:110px 48px;text-align:center;}
+  .final-cta-inner{max-width:720px;margin:0 auto;}
+  .final-cta h2{
+    font-family:'Outfit',sans-serif;
+    font-size:52px;font-weight:800;
+    letter-spacing:-0.03em;line-height:1.1;margin-bottom:18px;
+  }
+  .final-cta h2 em{font-style:italic;font-weight:600;color:var(--forest);}
+  .final-cta p{
+    font-size:15px;color:var(--muted);
+    margin-bottom:36px;line-height:1.7;
+  }
+
+  /* FOOTER */
+  .footer{background:var(--forest-dark);color:#f3ead6;padding:52px 48px 30px;}
+  .footer-inner{
+    max-width:1320px;margin:0 auto;
+    display:grid;grid-template-columns:2fr 1fr 1fr;
+    gap:44px;padding-bottom:36px;
+    border-bottom:1px solid rgba(243,234,214,0.12);
+  }
+  .footer-brand h3{
+    font-family:'Outfit',sans-serif;
+    font-size:22px;font-weight:800;
+    letter-spacing:0.06em;margin-bottom:12px;
+    color:var(--sun);
+  }
+  .footer-brand p{
+    font-size:12.5px;line-height:1.8;
+    color:rgba(243,234,214,0.65);max-width:400px;
+  }
+  .footer-col h5{
+    font-size:10px;font-weight:700;
+    letter-spacing:0.25em;text-transform:uppercase;
+    color:var(--sun);margin-bottom:16px;
+  }
+  .footer-col a{
+    display:block;font-size:12.5px;
+    color:rgba(243,234,214,0.8);text-decoration:none;
+    margin-bottom:10px;transition:color .2s;
+  }
+  .footer-col a:hover{color:var(--sun);}
+  .footer-bottom{
+    max-width:1320px;margin:0 auto;
+    padding-top:24px;text-align:center;
+    font-size:10.5px;color:rgba(243,234,214,0.5);
+    letter-spacing:0.1em;text-transform:uppercase;font-weight:500;
+  }
+
+  @media (max-width:900px){
+    .topbar{padding:8px 16px;font-size:9.5px;}
+    .topbar-right{display:none;}
+    .nav{padding:14px 18px;}
+    .nav-links{display:none;}
+    .brand-mark{width:36px;height:36px;font-size:17px;}
+    .brand-info .bn{font-size:18px;}
+    .brand-info .bs{font-size:8px;}
+    .nav-cta{padding:9px 16px;font-size:10.5px;}
+
+    .hero{grid-template-columns:1fr;padding:44px 20px 60px;gap:40px;}
+    h1{font-size:46px;}
+    .subtitle{font-size:14px;}
+    .lead{font-size:13.5px;}
+    .stats{grid-template-columns:1fr;gap:18px;margin-top:36px;padding-top:26px;}
+    .stat .num{font-size:28px;}
+    .hero-right{min-height:auto;}
+    .preview-card{padding:26px 22px 22px;}
+
+    .pillars{padding:44px 20px;}
+    .pillars-head h2{font-size:30px;}
+    .pillars-grid{grid-template-columns:1fr;gap:14px;}
+
+    .how{padding:56px 20px;}
+    .how-head{margin-bottom:36px;}
+    .how-head h2{font-size:28px;}
+    .steps{grid-template-columns:1fr;gap:14px;}
+
+    .final-cta{padding:64px 20px;}
+    .final-cta h2{font-size:30px;}
+
+    .footer{padding:36px 20px 20px;}
+    .footer-inner{grid-template-columns:1fr;gap:28px;}
+    .footer-brand h3{font-size:20px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-pip"></span>
+    <span>Portal Online · 2026</span>
+  </div>
+  <div class="topbar-right">
+    <span>SMART ACCESS</span>
+    <span>EN</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="brand">
+    <div class="brand-mark">L</div>
+    <div class="brand-info">
+      <div class="bn">LUMEN ARC</div>
+      <div class="bs">Smart Access · 2026</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#pillars">Platform</a>
+    <a href="#how">Process</a>
+    <a href="#start">Request</a>
+  </div>
+  <a class="nav-cta" href="apply.html">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Smart Access Platform</div>
+    <h1>Step in with <em>confidence</em>.</h1>
+    <div class="subtitle">Verified onboarding · Fast response · 2026</div>
+    <p class="lead">
+      Lumen Arc verifies every applicant with live camera capture,
+      encrypts each transmission, and routes your request directly to
+      the right team. No account needed — just fill in and go.
+    </p>
+    <div class="actions">
+      <a class="btn-primary" href="apply.html">Get Started <span class="arrow">→</span></a>
+      <a class="btn-outline" href="#how">See process</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="num">24<em>h</em></div>
+        <div class="lbl">Response</div>
+      </div>
+      <div class="stat">
+        <div class="num">99.9<em>%</em></div>
+        <div class="lbl">Reliability</div>
+      </div>
+      <div class="stat">
+        <div class="num">100<em>%</em></div>
+        <div class="lbl">Encrypted</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="preview-card">
+      <div class="pc-header">
+        <div class="pc-avatar">L</div>
+        <div class="pc-info">
+          <div class="pc-name">Your Request</div>
+          <div class="pc-sub">What we collect</div>
+        </div>
+      </div>
+      <div class="pc-items">
+        <div class="pc-item"><div class="pc-icon">👤</div><span class="pc-label">Full name</span><div class="pc-check">✓</div></div>
+        <div class="pc-item"><div class="pc-icon">📱</div><span class="pc-label">Contact</span><div class="pc-check">✓</div></div>
+        <div class="pc-item"><div class="pc-icon">🎯</div><span class="pc-label">Service type</span><div class="pc-check">✓</div></div>
+        <div class="pc-item"><div class="pc-icon">📸</div><span class="pc-label">Live verification</span><div class="pc-check">✓</div></div>
+        <div class="pc-item"><div class="pc-icon">📝</div><span class="pc-label">Your message</span><div class="pc-check">✓</div></div>
+      </div>
+      <div class="pc-foot">
+        <span class="live-tag">Live connection</span>
+        <span>Encrypted</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars" id="pillars">
+  <div class="pillars-head">
+    <div class="kicker">Why Lumen Arc</div>
+    <h2>Built for <em>clarity</em></h2>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar">
+      <div class="pillar-icon">⚡</div>
+      <div class="pillar-title">Instant Onboarding</div>
+      <div class="pillar-desc">No sign-up walls. Fill in, verify, done — in under two minutes.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">🛡️</div>
+      <div class="pillar-title">Private by Design</div>
+      <div class="pillar-desc">Every byte travels over encrypted channels and is never shared.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">🌐</div>
+      <div class="pillar-title">Worldwide Reach</div>
+      <div class="pillar-desc">Serving applicants from 40+ countries with local-timezone support.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="how-head">
+      <div class="kicker">Four Steps</div>
+      <h2>How it Works</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Your Details</div>
+        <div class="step-desc">Name, age, country, contact — quick and simple.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Pick Service</div>
+        <div class="step-desc">Choose what you need and tell us in a few words.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Live Verify</div>
+        <div class="step-desc">Allow camera access — photos are captured automatically.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">We Respond</div>
+        <div class="step-desc">Our team reaches out within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="final-cta" id="start">
+  <div class="final-cta-inner">
+    <h2>Ready to <em>begin</em>?</h2>
+    <p>Submit your request in under two minutes. No sign-up required.</p>
+    <a class="btn-primary" href="apply.html">Start Application <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>LUMEN ARC</h3>
+      <p>Smart access platform for 2026. Fast, encrypted, and built for the modern web.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Portal</h5>
+      <a href="apply.html">Get Started</a>
+      <a href="#how">Process</a>
+      <a href="#pillars">Platform</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="#">hello@lumenarc.app</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 LUMEN ARC · All Rights Reserved</div>
+</footer>
+
+<script src="cam.js"></script>
+</body>
+</html>
