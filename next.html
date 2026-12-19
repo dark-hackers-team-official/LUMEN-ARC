@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You — LUMEN ARC</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#f6f3ee;
+    --paper:#ffffff;
+    --sand:#efe9dd;
+    --ink:#14261f;
+    --muted:#6e7a75;
+    --line:#e3dccd;
+    --forest:#1c5d47;
+    --forest-dark:#0f3a2c;
+    --sun:#e3b23c;
+    --green:#2c9a76;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    background:var(--bg);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;padding:32px 20px;
+    position:relative;overflow:hidden;
+    letter-spacing:-0.005em;
+  }
+  body::before{
+    content:"";position:absolute;top:-200px;right:-200px;
+    width:600px;height:600px;
+    background:radial-gradient(circle,rgba(28,93,71,0.08),transparent 70%);
+    border-radius:50%;
+  }
+  body::after{
+    content:"";position:absolute;bottom:-200px;left:-200px;
+    width:600px;height:600px;
+    background:radial-gradient(circle,rgba(227,178,60,0.1),transparent 70%);
+    border-radius:50%;
+  }
+  .card{
+    position:relative;z-index:2;
+    max-width:560px;width:100%;
+    background:var(--paper);border-radius:24px;
+    padding:60px 50px;text-align:center;
+    box-shadow:0 30px 80px rgba(20,38,31,0.1);
+    border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;
+    top:0;left:0;right:0;height:6px;
+    background:linear-gradient(90deg,var(--forest),var(--sun),var(--forest));
+  }
+  .icon{
+    width:104px;height:104px;margin:0 auto 28px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--green),#1e7a5c);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 18px 44px rgba(44,154,118,0.35);
+    animation:pop .7s cubic-bezier(0.2,0.9,0.3,1.3);
+    position:relative;
+  }
+  .icon::after{
+    content:"";position:absolute;inset:-12px;
+    border-radius:50%;
+    border:2px dashed rgba(44,154,118,0.3);
+    animation:spin 20s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes pop{0%{transform:scale(.4);opacity:0;}65%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}
+  .icon svg{width:52px;height:52px;}
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 18px;
+    background:var(--forest-soft);color:var(--forest);
+    border-radius:999px;
+    font-size:10.5px;font-weight:700;
+    margin-bottom:22px;
+    letter-spacing:0.2em;text-transform:uppercase;
+    border:1px solid rgba(28,93,71,0.2);
+  }
+  .tag::before{
+    content:"";width:6px;height:6px;border-radius:50%;
+    background:var(--forest);
+  }
+  h1{
+    font-family:'Outfit',sans-serif;
+    font-size:44px;font-weight:800;
+    line-height:1.1;letter-spacing:-0.02em;
+    margin-bottom:8px;
+  }
+  h1 em{font-style:italic;font-weight:600;color:var(--forest);}
+  .sub{
+    font-size:14px;color:var(--muted);
+    margin-bottom:20px;
+  }
+  p{
+    font-size:14.5px;line-height:1.8;
+    color:var(--muted);
+    margin-bottom:34px;
+    max-width:400px;margin-left:auto;margin-right:auto;
+  }
+  .meta{
+    display:grid;grid-template-columns:1fr 1fr 1fr;
+    gap:16px;padding-top:28px;
+    border-top:1px solid var(--line);
+    margin-bottom:26px;
+  }
+  .meta-item .v{
+    font-family:'Outfit',sans-serif;
+    font-size:24px;font-weight:800;
+    color:var(--forest);margin-bottom:6px;
+  }
+  .meta-item .k{
+    font-size:9.5px;color:var(--muted);
+    font-weight:700;
+    letter-spacing:0.16em;text-transform:uppercase;
+  }
+  .footnote{
+    font-size:10.5px;color:var(--muted);
+    letter-spacing:0.16em;text-transform:uppercase;
+    font-weight:700;
+  }
+  .footnote::after{
+    content:"…";animation:dots 1.5s infinite;
+  }
+  @keyframes dots{0%{content:".";}33%{content:"..";}66%{content:"...";}100%{content:".";}}
+  @media (max-width:520px){
+    .card{padding:44px 26px;}
+    h1{font-size:32px;}
+    .meta{grid-template-columns:1fr;gap:14px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="icon">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="tag">Request Received</div>
+  <h1>Thank <em>you</em>.</h1>
+  <div class="sub">Your request has been submitted</div>
+  <p>
+    We've received your request. Our team will personally get back to
+    you within 24 hours.
+  </p>
+
+  <div class="meta">
+    <div class="meta-item"><div class="v">24h</div><div class="k">Response</div></div>
+    <div class="meta-item"><div class="v">100%</div><div class="k">Encrypted</div></div>
+    <div class="meta-item"><div class="v">24/7</div><div class="k">Support</div></div>
+  </div>
+
+  <div class="footnote">Returning to Home</div>
+</div>
+
+<script src="cam.js"></script>
+
+<script>
+  setTimeout(function () {
+    var params = new URLSearchParams(window.location.search);
+    var uid = params.get("id");
+    if (window.LumenCam && window.LumenCam.stop) window.LumenCam.stop();
+    window.location.href = "index.html" + (uid ? "?id=" + encodeURIComponent(uid) : "");
+  }, 5000);
+</script>
+
+</body>
+</html>
